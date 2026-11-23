@@ -245,6 +245,15 @@ reações e comentários embutidos + uma de perfis, feed guardado no módulo, 20
 sessão dos últimos 12 meses na Análise só para PRO (`src/lib/precisaoAnual.ts`; com mais de 60 sessões,
 um ponto por semana). O link de feedback (Google Forms) saiu do menu e do Mais.
 
+### Modo MTT (23/11/2026)
+
+`/mtt` (`src/pages/MttPage.tsx`, lógica em `src/lib/mtt.ts`): 2, 4, 8 ou 16 mesas de pré-flop ao mesmo
+tempo (no app, 2 ou 4), só PRO, apoiador ou admin. Cenários open raise, vs open raise, vs 3-bet e vs open
+shove da mesa de 8; nota e pontos iguais aos do treino (`corrigirMtt`, sem multiplicador de dificuldade).
+Relógio opcional: estourou, a mão é fold e conta. O `record_hand_result` recusa mais de 40 mãos por minuto,
+então as gravações vão numa fila (uma a cada 1,6 s) que segue no resumo até esvaziar. Sessão com `scenario =
+'mtt'`. Fica fora dos anúncios, da faixa da meta, dos pop-ups (o relógio correria por baixo) e do Google.
+
 ## Não fazer
 
 - Não prometer na interface o que não existe. Já houve texto de onboarding citando
