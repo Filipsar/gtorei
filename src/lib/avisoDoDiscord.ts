@@ -5,7 +5,8 @@
 export const DISCORD_URL = 'https://discord.gg/jrhjFbB5DX';
 
 // Páginas abertas ao público (SEO e conteúdo): nenhum pop-up abre nelas
-export const PAGINAS_SEM_POPUP = ['/iniciante', '/atualizacoes', '/gtoreiacessibilidade', '/apoiar', '/baixar-app'];
+// /mtt: com o relógio das mesas correndo, um pop-up por cima estoura as mãos
+export const PAGINAS_SEM_POPUP = ['/iniciante', '/atualizacoes', '/gtoreiacessibilidade', '/apoiar', '/baixar-app', '/mtt'];
 
 const CHAVE_DIA = 'gtorei_discord_aviso_dia';
 const CHAVE_ENTROU = 'gtorei_discord_entrou';

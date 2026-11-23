@@ -20,7 +20,7 @@ export const SLOT_LATERAL = '4504981437';
 export const LARGURA_DA_LATERAL = 1500;
 
 /** Mesa de treino e páginas de entrada: anúncio ali atrapalha. Ficam pausados */
-export const ROTAS_SEM_ANUNCIO = ['/', '/treinar', '/duelo', '/trilha', '/auth', '/apoiar', '/pro'];
+export const ROTAS_SEM_ANUNCIO = ['/', '/treinar', '/mtt', '/duelo', '/trilha', '/auth', '/apoiar', '/pro'];
 
 type FilaDoAdSense = unknown[] & { pauseAdRequests?: number; requestNonPersonalizedAds?: number };
 

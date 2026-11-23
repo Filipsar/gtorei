@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Heart, Instagram, ChevronLeft, ChevronRight, X, Smartphone, Trophy, MessageCircle } from 'lucide-react';
+import { Heart, Instagram, ChevronLeft, ChevronRight, X, Smartphone, Trophy, MessageCircle, LayoutGrid, Crown } from 'lucide-react';
 import { EloBadge } from '@/components/app/EloBadge';
 import { useAuth } from '@/contexts/AuthContext';
 import { introPendente } from '@/lib/testeDeNivel';
@@ -16,8 +16,8 @@ import { useSupporter } from '@/hooks/useSupporter';
 import { marcarAgradecimentoVisto, whatsappSemPro } from '@/lib/agradecimento';
 
 const STORAGE_KEY = 'gtorei_last_update_seen';
-// 1.37.1: reabre para todo mundo ver o agradecimento às doações (primeiro slide)
-const CURRENT_VERSION = '1.37.1';
+// 1.42.0: reabre para todo mundo ver o modo MTT (primeiro slide)
+const CURRENT_VERSION = '1.42.0';
 const INSTAGRAM_URL = 'https://www.instagram.com/gtorei/';
 const DONATE_URL = '/apoiar';
 
@@ -97,6 +97,32 @@ export function UpdatesPopup() {
   };
 
   const slides: Slide[] = [
+    // Modo MTT (23/11/2026): só PRO e apoiador. Quem não é vê o convite para virar PRO
+    {
+      icon: <LayoutGrid className="h-10 w-10" />,
+      iconBg: 'bg-primary/20 text-primary',
+      title: 'Novo: modo MTT, várias mesas',
+      titleClass: 'text-primary',
+      description: isSupporter
+        ? 'Abra 2, 4, 8 ou 16 mesas ao mesmo tempo e treine no ritmo de um grind de torneios, com relógio por decisão. A mesa que espera há mais tempo fica destacada, e os pontos e o XP são os do treino. Liberado para você, que é PRO.'
+        : 'Abra 2, 4, 8 ou 16 mesas ao mesmo tempo e treine no ritmo de um grind de torneios, com relógio por decisão. A mesa que espera há mais tempo fica destacada, e os pontos e o XP são os do treino. Exclusivo para quem é PRO ou apoiador.',
+      badge: { label: 'PRO', className: 'bg-primary text-primary-foreground' },
+      cta: (
+        <div className="mt-4 w-full flex justify-center">
+          {isSupporter ? (
+            <Button onClick={() => irPara('/mtt')}>
+              <LayoutGrid className="h-4 w-4 mr-2" />
+              Abrir as mesas
+            </Button>
+          ) : (
+            <Button onClick={() => irPara(ehApp() ? '/pro' : DONATE_URL)}>
+              <Crown className="h-4 w-4 mr-2" />
+              {ehApp() ? 'Seja PRO' : 'Apoiar e liberar o PRO'}
+            </Button>
+          )}
+        </div>
+      ),
+    },
     // Agradecimento às doações (só no site: no app o PRO é a compra do Google Play)
     ...(!ehApp()
       ? [

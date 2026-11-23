@@ -24,6 +24,13 @@ const UPCOMING: string[] = [
 
 const UPDATES: UpdateNote[] = [
   {
+    version: '1.42.0',
+    date: '23/11/2026',
+    type: 'feature',
+    title: 'Modo MTT: Várias Mesas ao Mesmo Tempo (PRO)',
+    description: 'Para quem é PRO ou apoiador: abra 2, 4, 8 ou 16 mesas ao mesmo tempo e treine decisões de pré-flop de torneio no ritmo de um grind online. Cada mesa recebe um spot sorteado (abrir, responder à abertura, ao 3-bet ou ao all-in), com relógio opcional de 20 ou 12 segundos por decisão. A mesa que espera há mais tempo fica destacada, e no fim aparece o resumo com o acerto por cenário e os últimos erros. A correção, os pontos e o XP são os mesmos do treino. Entrada pelo Treinar. No app, 2 ou 4 mesas.',
+  },
+  {
     version: '1.41.0',
     date: '19/11/2026',
     type: 'feature',

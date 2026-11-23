@@ -14,7 +14,7 @@ import { ehApp } from '@/lib/nativo/plataforma';
  * seguinte; sem armazenamento, fecha só nesta página.
  */
 
-const ROTAS_SEM_META = ['/treinar', '/duelo', '/trilha', '/apoiar', '/pro', '/auth'];
+const ROTAS_SEM_META = ['/treinar', '/mtt', '/duelo', '/trilha', '/apoiar', '/pro', '/auth'];
 const CHAVE = 'gtorei_meta_app_fechada';
 
 const hoje = () => new Date().toISOString().slice(0, 10);

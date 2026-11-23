@@ -38,6 +38,7 @@ const SearchPage = lazyPage(() => import("./pages/SearchPage"));
 const CommunityPage = lazyPage(() => import("./pages/CommunityPage"));
 const BeginnerGuidePage = lazyPage(() => import("./pages/BeginnerGuidePage"));
 const AprenderPage = lazyPage(() => import("./pages/AprenderPage"));
+const MttPage = lazyPage(() => import("./pages/MttPage"));
 const AprenderArtigoPage = lazyPage(() => import("./pages/AprenderArtigoPage"));
 const AdminPage = lazyPage(() => import("./pages/AdminPage"));
 const ReferralPage = lazyPage(() => import("./pages/ReferralPage"));
@@ -79,6 +80,7 @@ const App = () => (
             {/* No app, conteúdo digital só se vende pelo Google Play (regra da loja): o Pix vira o PRO */}
             <Route path="/apoiar" element={ehApp() ? <Navigate to="/pro" replace /> : <DonatePage />} />
             <Route path="/treinar" element={<ProtectedRoute><TrainPage /></ProtectedRoute>} />
+            <Route path="/mtt" element={<ProtectedRoute><MttPage /></ProtectedRoute>} />
             <Route path="/tabelas" element={<TablesPage />} />
             <Route path="/analise" element={<ProtectedRoute><AnalysisPage /></ProtectedRoute>} />
             <Route path="/autoanalise" element={<ProtectedRoute><AutoAnalysisPage /></ProtectedRoute>} />

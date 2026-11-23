@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -70,7 +70,7 @@ import { useAchievements } from '@/hooks/useAchievements';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
-import { Play, Shuffle, Trophy, Target, Zap, Info, AlertTriangle, RefreshCw, Lock, Heart, ArrowLeft, BarChart3, ClipboardCheck, Loader2, X } from 'lucide-react';
+import { Play, Shuffle, Trophy, Target, Zap, Info, AlertTriangle, RefreshCw, Lock, Heart, ArrowLeft, BarChart3, ClipboardCheck, Loader2, X, LayoutGrid, ChevronRight } from 'lucide-react';
 import { RangeViewerModal } from '@/components/poker/RangeViewerModal';
 import { usePassoDoTour } from '@/lib/tour';
 import { maoQueAbre } from '@/lib/sorteioDeMao';
@@ -1439,6 +1439,23 @@ export default function TrainPage() {
                   <p className="mt-2 text-xs text-muted-foreground">{REGRA_DO_XP}</p>
                 </OpcaoGrande>
               </div>
+              {/* Modo MTT (23/11/2026): página própria, só para PRO e apoiador */}
+              <Link
+                to="/mtt"
+                className="mt-3 flex items-center gap-3 rounded-xl border border-primary/40 bg-primary/5 p-4 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <LayoutGrid className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center gap-2 font-semibold text-foreground">
+                    Modo MTT: várias mesas
+                    <span className="rounded bg-primary px-1.5 py-px text-[10px] font-bold uppercase text-primary-foreground">PRO</span>
+                  </span>
+                  <span className="block text-sm text-muted-foreground">
+                    Abra 2, 4, 8 ou 16 mesas ao mesmo tempo, com relógio por decisão, como num grind de torneios.
+                  </span>
+                </span>
+                <ChevronRight className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+              </Link>
             </Secao>
 
             {/* Bounty (só no modo bounty) */}

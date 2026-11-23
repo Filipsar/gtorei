@@ -2,6 +2,7 @@
 # então indexá-las só geraria páginas finas e duplicadas.
 User-agent: *
 Disallow: /treinar
+Disallow: /mtt
 Disallow: /analise
 Disallow: /autoanalise
 Disallow: /analise-ia
