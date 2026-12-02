@@ -77,6 +77,18 @@ function PonteNativa() {
     });
   }, [user]);
 
+  // Teste do Google Play (14/12/2026 a 14/01/2027): quem abre o app logado
+  // ganha o PRO até 14/01 (migration 20261202120000). O servidor confere as
+  // datas; fora da janela, ou sem a migration, nada acontece.
+  const noTeste = useRef(false);
+  useEffect(() => {
+    if (!user || noTeste.current) return;
+    noTeste.current = true;
+    void supabase.rpc('entrar_no_teste_do_app' as never).then(({ data, error }) => {
+      if (!error && data === true) window.dispatchEvent(new Event(EVENTO_PRO_ATUALIZADO));
+    });
+  }, [user]);
+
   // Faixa de anúncio só para quem não é PRO
   useEffect(() => {
     if (carregandoPro) return;
