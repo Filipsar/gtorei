@@ -16,8 +16,8 @@ import { useSupporter } from '@/hooks/useSupporter';
 import { marcarAgradecimentoVisto, whatsappSemPro } from '@/lib/agradecimento';
 
 const STORAGE_KEY = 'gtorei_last_update_seen';
-// 1.42.0: reabre para todo mundo ver o modo MTT (primeiro slide)
-const CURRENT_VERSION = '1.42.0';
+// 1.43.0: reabre para todo mundo ver a meta do app batida (primeiro slide)
+const CURRENT_VERSION = '1.43.0';
 const INSTAGRAM_URL = 'https://www.instagram.com/gtorei/';
 const DONATE_URL = '/apoiar';
 
@@ -97,6 +97,29 @@ export function UpdatesPopup() {
   };
 
   const slides: Slide[] = [
+    // Meta de doações do app batida (02/12/2026). Só no site: no app não se
+    // pede Pix (regra do Google Play), e quem está no app já tem o app
+    ...(!ehApp()
+      ? [
+          {
+            icon: <img src="/mascote/rei-trofeu.webp" alt="" className="h-24 w-auto" />,
+            iconBg: 'bg-primary/15',
+            title: 'Meta batida: o app vem aí!',
+            titleClass: 'text-primary',
+            description:
+              'Graças a quem doou, chegamos a 100% da meta. No dia 14/12 o app do GTORei abre para testes no Google Play, e todo jogador que entrar no teste vai jogar com o PRO liberado por 1 mês. Quer ajudar a manter o GTORei grátis e crescendo? As doações continuam fazendo a diferença.',
+            badge: { label: '14/12', className: 'bg-feedback-best text-background' },
+            cta: (
+              <div className="mt-4 w-full flex justify-center">
+                <Button onClick={() => irPara(DONATE_URL)}>
+                  <Heart className="h-4 w-4 mr-2" />
+                  Continuar doando
+                </Button>
+              </div>
+            ),
+          },
+        ]
+      : []),
     // Modo MTT (23/11/2026): só PRO e apoiador. Quem não é vê o convite para virar PRO
     {
       icon: <LayoutGrid className="h-10 w-10" />,
