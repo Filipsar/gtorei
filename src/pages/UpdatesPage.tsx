@@ -27,8 +27,8 @@ const UPDATES: UpdateNote[] = [
     version: '1.43.0',
     date: '02/12/2026',
     type: 'improvement',
-    title: 'Meta Batida: o App Chega em 14/12',
-    description: 'Chegamos a 100% da meta de doações para lançar o app. No dia 14/12 o app do GTORei abre para testes no Google Play, e todo jogador que entrar no teste vai jogar com o PRO liberado por 1 mês. Obrigado a quem doou! As doações continuam mantendo o GTORei grátis.',
+    title: 'Meta Batida: o App Está a Caminho',
+    description: 'Chegamos a 100% da meta de doações para lançar o app. O app do GTORei está a caminho do Google Play: em breve abrimos o teste, e todo jogador que entrar vai jogar com o PRO liberado por 30 dias. Obrigado a quem doou! As doações continuam mantendo o GTORei grátis.',
   },
   {
     version: '1.42.0',

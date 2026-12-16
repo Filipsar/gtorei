@@ -291,6 +291,8 @@ então as gravações vão numa fila (uma a cada 1,6 s) que segue no resumo até
   entrada é o Grupo do Google cadastrado como testador; APK baixado do site não conta
   para os 12 testadores por 14 dias. Quando o app for para a produção, trocar a página
   pelo link direto da loja.
+  App da loja (AAB): `scripts/gerar-app-loja.ps1`, rodado pelo Filipe (pede a senha da chave), com JDK e SDK em
+  `C:\Users\farub\gtorei-android\` (AppData gravado pelo app do Claude é desviado e o Filipe não enxerga).
   APK de teste (24/10/2026): JDK 21 e Android SDK em
   `C:\Users\farub\AppData\Local\gtorei-android\` (fora do OneDrive). Com `JAVA_HOME` e
   `ANDROID_HOME` apontando para `jdk` e `sdk` ali: `npm run build:app && npx cap sync android

@@ -107,8 +107,8 @@ export function UpdatesPopup() {
             title: 'Meta batida: o app vem aí!',
             titleClass: 'text-primary',
             description:
-              'Graças a quem doou, chegamos a 100% da meta. No dia 14/12 o app do GTORei abre para testes no Google Play, e todo jogador que entrar no teste vai jogar com o PRO liberado por 1 mês. Quer ajudar a manter o GTORei grátis e crescendo? As doações continuam fazendo a diferença.',
-            badge: { label: '14/12', className: 'bg-feedback-best text-background' },
+              'Graças a quem doou, chegamos a 100% da meta. O app do GTORei está a caminho do Google Play: em breve abrimos o teste, e todo jogador que entrar vai jogar com o PRO liberado por 30 dias. Quer ajudar a manter o GTORei grátis e crescendo? As doações continuam fazendo a diferença.',
+            badge: { label: 'EM BREVE', className: 'bg-feedback-best text-background' },
             cta: (
               <div className="mt-4 w-full flex justify-center">
                 <Button onClick={() => irPara(DONATE_URL)}>

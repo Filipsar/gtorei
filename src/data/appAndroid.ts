@@ -17,14 +17,10 @@ export const LINK_TESTE_URL = `https://play.google.com/apps/testing/${PACOTE_AND
 /** Página do app no Google Play: para quem já aceitou o teste, é onde instala */
 export const LINK_LOJA_URL = `https://play.google.com/store/apps/details?id=${PACOTE_ANDROID}`;
 
-/** Abertura do teste no Google Play, anunciada no pop-up de meta batida (02/12/2026) */
-export const ABERTURA_DO_TESTE = Date.parse('2026-12-14T00:00:00-03:00');
-
 /**
  * Liga o convite no pop-up de novidades, no menu lateral e na página
- * /baixar-app. Liga sozinho em 14/12/2026 00:00 de Brasília, sem precisar de
- * deploy. Antes disso o grupo de testadores e o teste fechado precisam estar
- * publicados no Play Console, senão o link do teste não abre. Se atrasar, troque
- * por false e publique.
+ * /baixar-app. Só vira true depois que o Google aprovar o teste fechado e o
+ * grupo de testadores existir: antes disso o link do teste não abre. Ao ligar,
+ * subir também CURRENT_VERSION no UpdatesPopup, para o convite aparecer a todos.
  */
-export const TESTE_ANDROID_ABERTO = Date.now() >= ABERTURA_DO_TESTE;
+export const TESTE_ANDROID_ABERTO: boolean = false;

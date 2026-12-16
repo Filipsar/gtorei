@@ -77,9 +77,9 @@ function PonteNativa() {
     });
   }, [user]);
 
-  // Teste do Google Play (14/12/2026 a 14/01/2027): quem abre o app logado
-  // ganha o PRO até 14/01 (migration 20261202120000). O servidor confere as
-  // datas; fora da janela, ou sem a migration, nada acontece.
+  // Teste do Google Play: quem abre o app logado ganha o PRO por 30 dias a
+  // partir da primeira vez (migration 20261202120000). O servidor confere o
+  // prazo; vencido, ou sem a migration, nada acontece.
   const noTeste = useRef(false);
   useEffect(() => {
     if (!user || noTeste.current) return;

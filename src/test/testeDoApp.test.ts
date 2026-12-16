@@ -1,28 +1,30 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ABERTURA_DO_TESTE } from '@/data/appAndroid';
 
 const ler = (p: string) => readFileSync(join(process.cwd(), p), 'utf8');
 
-// Pop-up de meta batida (02/12/2026): teste no Google Play em 14/12 e PRO de 1
-// mês para quem entrar. Estes testes seguram as datas prometidas.
+// Teste do app no Google Play e PRO de 30 dias para quem entrar. A data de
+// abertura depende da aprovação do Google, então a tela não promete dia.
 describe('teste do app no Google Play', () => {
-  it('o convite abre em 14/12/2026 à meia-noite de Brasília', () => {
-    expect(new Date(ABERTURA_DO_TESTE).toISOString()).toBe('2026-12-14T03:00:00.000Z');
-  });
-
-  it('a migration libera o PRO só na janela de 14/12 a 14/01 e mantém as regras antigas', () => {
+  it('o PRO do teste vale 30 dias a partir da entrada e mantém as regras antigas', () => {
     const sql = ler('supabase/migrations/20261202120000_pro_do_teste_do_app.sql');
-    expect(sql).toContain("_abre timestamptz := '2026-12-14 00:00:00-03'");
-    expect(sql).toContain("_fecha timestamptz := '2027-01-14 00:00:00-03'");
-    expect(sql).toContain("now() < '2027-01-14 00:00:00-03'::timestamptz");
-    // is_supporter continua olhando quem doou e o PRO da indicação
-    expect(sql).toContain('FROM public.supporters WHERE user_id = _uid');
-    expect(sql).toContain('FROM public.pro_temporario WHERE user_id = _uid AND expira_em > now()');
+    const isSupporter = sql.slice(sql.indexOf('FUNCTION public.is_supporter'));
+    expect(isSupporter).toContain("entrou_em > now() - interval '30 days'");
+    // quem doou e o PRO da indicação continuam valendo
+    expect(isSupporter).toContain('FROM public.supporters WHERE user_id = _uid');
+    expect(isSupporter).toContain('FROM public.pro_temporario WHERE user_id = _uid AND expira_em > now()');
+    // a entrada não se refaz: uma vez por conta
+    expect(sql).toContain('ON CONFLICT (user_id) DO NOTHING');
   });
 
   it('o app chama a entrada no teste', () => {
-    expect(ler('src/components/nativo/PonteApp.tsx')).toContain("entrar_no_teste_do_app");
+    expect(ler('src/components/nativo/PonteApp.tsx')).toContain('entrar_no_teste_do_app');
+  });
+
+  it('o pop-up e as Atualizações não prometem o dia 14/12', () => {
+    for (const p of ['src/components/ui/UpdatesPopup.tsx', 'src/pages/UpdatesPage.tsx']) {
+      expect(ler(p), p).not.toContain('14/12');
+    }
   });
 });

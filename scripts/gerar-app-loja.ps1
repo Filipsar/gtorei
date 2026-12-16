@@ -18,7 +18,9 @@ $ErrorActionPreference = 'Stop'
 if ($Versao -notmatch '^\d+\.\d+\.\d+$') { throw "Versao '$Versao' fora do formato 1.2.3" }
 
 $projeto = Split-Path -Parent $PSScriptRoot
-$ferramentas = Join-Path $env:LOCALAPPDATA 'gtorei-android'
+# Na pasta do usuario, e nao em AppData\Local: o que o aplicativo do Claude grava
+# la o Windows desvia para uma pasta so dele, e este script nao enxergava o JDK.
+$ferramentas = Join-Path $env:USERPROFILE 'gtorei-android'
 $env:JAVA_HOME = Join-Path $ferramentas 'jdk'
 $env:ANDROID_HOME = Join-Path $ferramentas 'sdk'
 $keytool = Join-Path $env:JAVA_HOME 'bin\keytool.exe'
