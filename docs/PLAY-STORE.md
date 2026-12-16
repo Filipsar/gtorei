@@ -37,6 +37,11 @@ Nome **GTORei**, idioma português (Brasil), tipo **app** (não jogo), categoria
 **Educação**, gratuito. Ative a **Assinatura de apps do Google Play** (padrão).
 
 ### 3. Chave de upload (fica com você, nunca no repositório)
+**Caminho curto (16/12/2026):** `powershell -ExecutionPolicy Bypass -File scripts\gerar-app-loja.ps1 -Versao 1.0.0`
+cria a chave em `C:\Users\<você>\gtorei-chave\` (pede a senha), gera e assina o AAB neste computador, sem
+GitHub. Nesse caminho os passos abaixo e o passo 5 não são necessários. Não alterne com o GitHub Actions:
+o versionCode de lá (número da execução) é menor que o daqui (data e hora), e a loja recusaria.
+
 No Android Studio ou com o `keytool` do Java:
 
 ```
