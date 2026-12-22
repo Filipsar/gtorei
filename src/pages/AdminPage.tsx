@@ -209,6 +209,25 @@ export default function AdminPage() {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
+  // E-mails para a lista de testadores do Play Console (22/12/2026): todos os
+  // jogadores, sem repetição, em minúsculas, num CSV com um e-mail por linha
+  // (Play Console → Teste fechado → Testadores → Criar lista de e-mails → enviar CSV).
+  const emailsParaTeste = () =>
+    [...new Set(users.map((u) => (u.email ?? '').trim().toLowerCase()).filter((e) => /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(e)))].sort();
+
+  const baixarCsvDoTeste = () => {
+    const emails = emailsParaTeste();
+    if (emails.length === 0) return;
+    const blob = new Blob([emails.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `testadores-gtorei-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast({ title: `${emails.length} e-mails no CSV`, description: 'Envie no Play Console, na lista de testadores.' });
+  };
+
   const copyColumnData = async () => {
     if (filtered.length === 0) return;
     const values = filtered.map((u) => {
@@ -427,6 +446,10 @@ export default function AdminPage() {
               </Button>
               <Button variant="outline" size="sm" onClick={exportCSV}>
                 <Download className="h-4 w-4 mr-2" /> Exportar CSV
+              </Button>
+              {/* Lista de testadores do app no Play Console */}
+              <Button size="sm" onClick={baixarCsvDoTeste} disabled={users.length === 0}>
+                <Smartphone className="h-4 w-4 mr-2" /> E-mails dos testadores (CSV)
               </Button>
             </div>
           )}
