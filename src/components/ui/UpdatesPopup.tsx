@@ -12,8 +12,8 @@ import { cn } from '@/lib/utils';
 import { marcarPopupNestaVisita, PAGINAS_SEM_POPUP } from '@/lib/avisoDoDiscord';
 
 const STORAGE_KEY = 'gtorei_last_update_seen';
-// 1.44.0: reabre para todo mundo ver o convite do app no Google Play
-const CURRENT_VERSION = '1.44.0';
+// 1.44.1: reabre com o link certo do teste (o da 1.44.0 não abria)
+const CURRENT_VERSION = '1.44.1';
 const DONATE_URL = '/apoiar';
 
 type Slide = {
@@ -99,7 +99,7 @@ export function UpdatesPopup() {
             title: 'O app do GTORei chegou!',
             titleClass: 'text-primary',
             description:
-              'O app para Android está aberto para teste no Google Play. Entre com a conta Google do seu celular, toque em "Tornar-se testador" e instale. Quem abrir o app com a conta do GTORei ganha 30 dias de PRO. Fique no teste por 14 dias: é o que falta para o Google liberar o app para todo mundo.',
+              'O app para Android está aberto para teste no Google Play. Entre com a conta Google do seu celular, aceite o convite e instale. Quem abrir o app com a conta do GTORei ganha 30 dias de PRO.',
             badge: { label: 'ANDROID', className: 'bg-feedback-best text-background' },
             cta: (
               <div className="mt-4 flex w-full flex-col items-center gap-2">

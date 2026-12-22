@@ -5,14 +5,14 @@ import { SEO } from '@/components/seo/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { CONTATO_EMAIL } from '@/data/legal';
-import { LINK_LOJA_URL, LINK_TESTE_URL, TESTE_ANDROID_ABERTO } from '@/data/appAndroid';
+import { LINK_LOJA_URL, LINK_TESTE_URL, TESTE_ANDROID_ABERTO, TESTE_FECHADO } from '@/data/appAndroid';
 import { ehApp } from '@/lib/nativo/plataforma';
 
 const PASSOS = [
   {
     icone: UserCheck,
     titulo: 'Entre no teste',
-    texto: 'Abra o link com a conta Google que está no Google Play do seu celular e toque em "Tornar-se testador". Sem esse passo o Google Play não mostra o app.',
+    texto: 'Abra o link com a conta Google que está no Google Play do seu celular e aceite o convite. Sem esse passo o Google Play não mostra o app.',
     botao: 'Virar testador',
     url: LINK_TESTE_URL,
   },
@@ -33,13 +33,13 @@ export default function AppDownloadPage() {
     <MainLayout>
       <SEO
         title="App GTORei para Android (teste) — GTORei"
-        description="Baixe o app do GTORei para Android: entre no teste fechado pelo Google Play em dois passos e treine poker GTO no celular."
+        description="Baixe o app do GTORei para Android: entre no teste pelo Google Play em dois passos e treine poker GTO no celular."
         path="/baixar-app"
         noindex
       />
       <div className="mx-auto max-w-2xl space-y-6 p-4 sm:p-6 lg:p-8">
         <header>
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Android · teste fechado</p>
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Android · teste no Google Play</p>
           <h1 className="mt-1 text-3xl font-bold">GTORei no celular</h1>
           <p className="mt-2 text-muted-foreground">
             O app está em teste no Google Play. A conta é a mesma do site: nível, XP e histórico vão junto.
@@ -50,7 +50,7 @@ export default function AppDownloadPage() {
           <Card>
             <CardContent className="p-5">
               <p className="font-semibold">Você já está no app.</p>
-              <p className="mt-1 text-sm text-muted-foreground">Obrigado por testar! Fique inscrito por pelo menos 14 dias.</p>
+              <p className="mt-1 text-sm text-muted-foreground">Obrigado por testar!{TESTE_FECHADO && ' Fique inscrito por pelo menos 14 dias.'}</p>
             </CardContent>
           </Card>
         ) : !TESTE_ANDROID_ABERTO ? (
@@ -92,6 +92,7 @@ export default function AppDownloadPage() {
               ))}
             </ol>
 
+            {TESTE_FECHADO && (
             <Card className="border-primary/40 bg-primary/5">
               <CardContent className="flex gap-3 p-5">
                 <CalendarClock className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
@@ -105,6 +106,7 @@ export default function AppDownloadPage() {
                 </div>
               </CardContent>
             </Card>
+            )}
           </>
         )}
 

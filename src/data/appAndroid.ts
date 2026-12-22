@@ -11,8 +11,17 @@ export const PACOTE_ANDROID = 'br.com.gtorei.app';
 /** Grupo do Google cadastrado como lista de testadores do teste fechado */
 export const GRUPO_TESTADORES_URL = 'https://groups.google.com/g/gtorei-testadores';
 
-/** Link de participação do teste (Play Console → Teste fechado → Testadores → "Participar na Web") */
-export const LINK_TESTE_URL = `https://play.google.com/apps/testing/${PACOTE_ANDROID}`;
+/**
+ * true quando o convite aponta para o teste FECHADO, o que conta para os 12
+ * testadores por 14 dias. Em 22/12/2026 só o teste INTERNO está no ar (até 100
+ * testadores, não conta para essa regra), então a tela não fala em 14 dias.
+ */
+export const TESTE_FECHADO: boolean = false;
+
+/** Link de participação do teste (Play Console → Testadores → link para participar) */
+export const LINK_TESTE_URL: string = TESTE_FECHADO
+  ? `https://play.google.com/apps/testing/${PACOTE_ANDROID}`
+  : 'https://play.google.com/apps/internaltest/4701609165435096208';
 
 /** Página do app no Google Play: para quem já aceitou o teste, é onde instala */
 export const LINK_LOJA_URL = `https://play.google.com/store/apps/details?id=${PACOTE_ANDROID}`;
