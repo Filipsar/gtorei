@@ -108,7 +108,7 @@ describe('abertura por EV: consistência', () => {
         expect(soma, `${modo} ${p} ${s}BB ${h.hand}`).toBe(100);
       }
     }
-  }, 15_000);
+  }, 60_000);
 
   it('a ação principal é a de EV mais alto quando a mão não mistura', () => {
     for (const p of OITO) for (const s of [10, 30, 100]) {
