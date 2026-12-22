@@ -24,6 +24,13 @@ const UPCOMING: string[] = [
 
 const UPDATES: UpdateNote[] = [
   {
+    version: '1.44.0',
+    date: '22/12/2026',
+    type: 'feature',
+    title: 'App para Android em Teste no Google Play',
+    description: 'O app do GTORei está aberto para teste no Google Play. Entre no teste com a conta Google do seu celular, instale e abra com a sua conta do GTORei: você ganha 30 dias de PRO, uma vez por conta. O passo a passo está em Baixar o app, no menu. Também reduzimos os pop-ups do site: ficaram só o convite do app e o da doação.',
+  },
+  {
     version: '1.43.0',
     date: '02/12/2026',
     type: 'improvement',

@@ -155,6 +155,11 @@ e 300 KB, então a tela escolhe as 30 em que o herói entrou no pote.
 
 ### Pop-ups ao abrir o site
 
+**Desde 22/12/2026 só abre o `UpdatesPopup`, com dois slides: convite do app no Google Play e doação** (pedido do
+Filipe). Os do Discord, da indicação e do agradecimento não são mais montados; os componentes ficaram no
+repositório. O convite também é a primeira mensagem do `MaintenanceBanner`, em verde (`destaque`), e tudo liga e
+desliga por `TESTE_ANDROID_ABERTO`. O texto abaixo vale para quando algum deles voltar.
+
 Um por visita (`src/lib/avisoDoDiscord.ts`): o de novidades (`UpdatesPopup`) tem a vez e
 marca a visita; o do Discord (`DiscordPopup`, uma vez por dia no fuso de Brasília, até a
 pessoa clicar em entrar) só abre depois do teste de nível (`introPendente()` em

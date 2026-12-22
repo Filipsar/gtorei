@@ -3,9 +3,6 @@ import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { AppSidebar } from './AppSidebar';
 import { MaintenanceBanner } from './MaintenanceBanner';
 import { UpdatesPopup } from '@/components/ui/UpdatesPopup';
-import { DiscordPopup } from '@/components/ui/DiscordPopup';
-import { AgradecimentoPopup } from '@/components/ui/AgradecimentoPopup';
-import { IndiquePopup } from '@/components/ui/IndiquePopup';
 import { AnunciosDoSite } from './AnunciosDoSite';
 import { LateralDeAnuncio } from './BlocoDeAnuncio';
 import { MetaDoApp } from './MetaDoApp';
@@ -59,9 +56,6 @@ export function MainLayout({ children }: MainLayoutProps) {
             <LateralDeAnuncio />
           </div>
           <UpdatesPopup />
-          <AgradecimentoPopup />
-          <IndiquePopup />
-          <DiscordPopup />
           <AnunciosDoSite />
         </main>
       </div>

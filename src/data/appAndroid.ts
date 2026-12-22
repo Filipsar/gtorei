@@ -23,4 +23,5 @@ export const LINK_LOJA_URL = `https://play.google.com/store/apps/details?id=${PA
  * grupo de testadores existir: antes disso o link do teste não abre. Ao ligar,
  * subir também CURRENT_VERSION no UpdatesPopup, para o convite aparecer a todos.
  */
-export const TESTE_ANDROID_ABERTO: boolean = false;
+// 22/12/2026: ligado pelo Filipe, com o link do teste
+export const TESTE_ANDROID_ABERTO: boolean = true;

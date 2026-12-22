@@ -3,22 +3,17 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Heart, Instagram, ChevronLeft, ChevronRight, X, Smartphone, Trophy, MessageCircle, LayoutGrid, Crown } from 'lucide-react';
-import { EloBadge } from '@/components/app/EloBadge';
+import { Heart, ChevronLeft, ChevronRight, X, Smartphone } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { introPendente } from '@/lib/testeDeNivel';
 import { tourAtivo } from '@/lib/tour';
-import { TESTE_ANDROID_ABERTO } from '@/data/appAndroid';
-import { ehApp } from '@/lib/nativo/plataforma';
+import { LINK_TESTE_URL, TESTE_ANDROID_ABERTO } from '@/data/appAndroid';
 import { cn } from '@/lib/utils';
 import { marcarPopupNestaVisita, PAGINAS_SEM_POPUP } from '@/lib/avisoDoDiscord';
-import { useSupporter } from '@/hooks/useSupporter';
-import { marcarAgradecimentoVisto, whatsappSemPro } from '@/lib/agradecimento';
 
 const STORAGE_KEY = 'gtorei_last_update_seen';
-// 1.43.0: reabre para todo mundo ver a meta do app batida (primeiro slide)
-const CURRENT_VERSION = '1.43.0';
-const INSTAGRAM_URL = 'https://www.instagram.com/gtorei/';
+// 1.44.0: reabre para todo mundo ver o convite do app no Google Play
+const CURRENT_VERSION = '1.44.0';
 const DONATE_URL = '/apoiar';
 
 type Slide = {
@@ -33,7 +28,6 @@ type Slide = {
 
 export function UpdatesPopup() {
   const { user } = useAuth();
-  const { isSupporter } = useSupporter();
   const location = useLocation();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
@@ -78,8 +72,6 @@ export function UpdatesPopup() {
     // visita para o aviso do Discord não abrir logo depois deste
     const t = setTimeout(() => {
       marcarPopupNestaVisita();
-      // O agradecimento vai como slide aqui: o pop-up próprio não repete depois
-      if (!ehApp()) marcarAgradecimentoVisto(user.id);
       setOpen(true);
     }, 800);
     return () => clearTimeout(t);
@@ -96,146 +88,47 @@ export function UpdatesPopup() {
     navigate(rota);
   };
 
+  // Só dois slides desde 22/12/2026: o convite do app e a doação. Este pop-up é
+  // só do site (o app usa o AppShell), então o convite sempre faz sentido aqui.
   const slides: Slide[] = [
-    // Meta de doações do app batida (02/12/2026). Só no site: no app não se
-    // pede Pix (regra do Google Play), e quem está no app já tem o app
-    ...(!ehApp()
+    ...(TESTE_ANDROID_ABERTO
       ? [
           {
-            icon: <img src="/mascote/rei-trofeu.webp" alt="" className="h-24 w-auto" />,
+            icon: <img src="/mascote/rei-acenando.webp" alt="" width={80} height={96} className="h-24 w-auto" />,
             iconBg: 'bg-primary/15',
-            title: 'Meta batida: o app vem aí!',
+            title: 'O app do GTORei chegou!',
             titleClass: 'text-primary',
             description:
-              'Graças a quem doou, chegamos a 100% da meta. O app do GTORei está a caminho do Google Play: em breve abrimos o teste, e todo jogador que entrar vai jogar com o PRO liberado por 30 dias. Quer ajudar a manter o GTORei grátis e crescendo? As doações continuam fazendo a diferença.',
-            badge: { label: 'EM BREVE', className: 'bg-feedback-best text-background' },
+              'O app para Android está aberto para teste no Google Play. Entre com a conta Google do seu celular, toque em "Tornar-se testador" e instale. Quem abrir o app com a conta do GTORei ganha 30 dias de PRO. Fique no teste por 14 dias: é o que falta para o Google liberar o app para todo mundo.',
+            badge: { label: 'ANDROID', className: 'bg-feedback-best text-background' },
             cta: (
-              <div className="mt-4 w-full flex justify-center">
-                <Button onClick={() => irPara(DONATE_URL)}>
-                  <Heart className="h-4 w-4 mr-2" />
-                  Continuar doando
-                </Button>
-              </div>
-            ),
-          },
-        ]
-      : []),
-    // Modo MTT (23/11/2026): só PRO e apoiador. Quem não é vê o convite para virar PRO
-    {
-      icon: <LayoutGrid className="h-10 w-10" />,
-      iconBg: 'bg-primary/20 text-primary',
-      title: 'Novo: modo MTT, várias mesas',
-      titleClass: 'text-primary',
-      description: isSupporter
-        ? 'Abra 2, 4, 8 ou 16 mesas ao mesmo tempo e treine no ritmo de um grind de torneios, com relógio por decisão. A mesa que espera há mais tempo fica destacada, e os pontos e o XP são os do treino. Liberado para você, que é PRO.'
-        : 'Abra 2, 4, 8 ou 16 mesas ao mesmo tempo e treine no ritmo de um grind de torneios, com relógio por decisão. A mesa que espera há mais tempo fica destacada, e os pontos e o XP são os do treino. Exclusivo para quem é PRO ou apoiador.',
-      badge: { label: 'PRO', className: 'bg-primary text-primary-foreground' },
-      cta: (
-        <div className="mt-4 w-full flex justify-center">
-          {isSupporter ? (
-            <Button onClick={() => irPara('/mtt')}>
-              <LayoutGrid className="h-4 w-4 mr-2" />
-              Abrir as mesas
-            </Button>
-          ) : (
-            <Button onClick={() => irPara(ehApp() ? '/pro' : DONATE_URL)}>
-              <Crown className="h-4 w-4 mr-2" />
-              {ehApp() ? 'Seja PRO' : 'Apoiar e liberar o PRO'}
-            </Button>
-          )}
-        </div>
-      ),
-    },
-    // Agradecimento às doações (só no site: no app o PRO é a compra do Google Play)
-    ...(!ehApp()
-      ? [
-          {
-            icon: <Heart className="h-10 w-10 fill-current" />,
-            iconBg: 'bg-destructive/20 text-destructive',
-            title: 'Obrigado a quem doou!',
-            titleClass: 'text-primary',
-            description: isSupporter
-              ? 'São as doações que mantêm o GTORei no ar e grátis para todo mundo. O seu PRO já está liberado. Bom treino!'
-              : 'São as doações que mantêm o GTORei no ar e grátis para todo mundo. Quem doou já está com o PRO liberado na conta. Doou e o PRO não apareceu? Fale comigo no WhatsApp que eu libero.',
-            cta: isSupporter ? undefined : (
-              <div className="mt-4 w-full flex justify-center">
+              <div className="mt-4 flex w-full flex-col items-center gap-2">
                 <Button asChild className="bg-[#0F7A36] text-white hover:bg-[#0B6029]">
-                  <a href={whatsappSemPro()} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle className="h-4 w-4 mr-2" />
-                    Falar no WhatsApp
+                  <a href={LINK_TESTE_URL} target="_blank" rel="noopener noreferrer" onClick={marcarVersaoVista}>
+                    <Smartphone className="h-4 w-4 mr-2" />
+                    Entrar no teste e baixar
                   </a>
                 </Button>
-              </div>
-            ),
-          },
-        ]
-      : []),
-    // Dentro do app o convite não faz sentido: quem vê já instalou
-    ...(TESTE_ANDROID_ABERTO && !ehApp()
-      ? [
-          {
-            icon: <Smartphone className="h-10 w-10" />,
-            iconBg: 'bg-primary/20 text-primary',
-            title: 'O GTORei tem app para Android',
-            titleClass: 'text-primary',
-            description:
-              'O app está em teste no Google Play e você pode baixar agora, com a mesma conta do site. Para o Google liberar o app para todo mundo, precisamos de testadores que fiquem inscritos por 14 dias seguidos. São três passos e leva dois minutos.',
-            badge: { label: 'NOVO', className: 'bg-feedback-best text-background' },
-            cta: (
-              <div className="mt-4 w-full flex justify-center">
-                <Button onClick={() => irPara('/baixar-app')}>
-                  <Smartphone className="h-4 w-4 mr-2" />
-                  Quero baixar o app
-                </Button>
+                <button type="button" onClick={() => irPara('/baixar-app')} className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground">
+                  Ver o passo a passo
+                </button>
               </div>
             ),
           },
         ]
       : []),
     {
-      // Três brasões da escada no lugar do ícone
-      icon: (
-        <span className="flex items-end gap-1" aria-hidden="true">
-          <EloBadge elo={1} tamanho={34} />
-          <EloBadge elo={4} tamanho={42} />
-          <EloBadge elo={7} tamanho={52} />
-        </span>
-      ),
+      icon: <img src="/mascote/rei-trofeu.webp" alt="" width={80} height={96} className="h-24 w-auto" />,
       iconBg: 'bg-primary/15',
-      title: 'Ranking novo: ligas por elo',
+      title: 'Meta batida. Obrigado a quem doou!',
       titleClass: 'text-primary',
       description:
-        'Bronze, Prata, Ouro, Adamantio, Rúnico, Diamante e Rei. Todo dia você disputa com quem está no seu elo: os primeiros sobem e os últimos caem (no Bronze ninguém cai). O XP do dia é o de sempre, das mãos, do simulado e do duelo. O ranking global do mês continua, agora com o elo de cada um.',
-      badge: { label: 'NOVO', className: 'bg-feedback-best text-background' },
+        'Foram as doações que colocaram o app do GTORei no Google Play. O treino continua grátis, e é a ajuda de quem joga que mantém tudo no ar. Quer continuar apoiando?',
       cta: (
         <div className="mt-4 w-full flex justify-center">
-          <Button onClick={() => irPara('/ranking')}>
-            <Trophy className="h-4 w-4 mr-2" />
-            Ver minha liga
-          </Button>
-        </div>
-      ),
-    },
-    {
-      icon: <Heart className="h-10 w-10" />,
-      iconBg: 'bg-destructive/20 text-destructive',
-      title: 'Apoie o GTORei',
-      titleClass: 'text-primary',
-      description:
-        'O treino do GTORei é grátis e feito com muito carinho. Se você usa e gosta, considere apoiar o projeto e seguir no Instagram para novidades.',
-      cta: (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 w-full">
-          <Button
-            className="bg-feedback-best text-background hover:bg-feedback-best/90"
-            onClick={() => irPara(DONATE_URL)}
-          >
-            Apoiar o Projeto ☕
-          </Button>
-          <Button asChild variant="outline">
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-              <Instagram className="h-4 w-4 mr-2" />
-              Seguir no Instagram
-            </a>
+          <Button onClick={() => irPara(DONATE_URL)}>
+            <Heart className="h-4 w-4 mr-2" />
+            Continuar doando
           </Button>
         </div>
       ),

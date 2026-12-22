@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Brain, Gift, Heart, Instagram, LayoutGrid, Spade, X } from 'lucide-react';
+import { ArrowRight, Brain, Gift, Heart, Instagram, LayoutGrid, Smartphone, Spade, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ehApp } from '@/lib/nativo/plataforma';
+import { LINK_TESTE_URL, TESTE_ANDROID_ABERTO } from '@/data/appAndroid';
 
 interface BannerMessage {
   /** Texto usado a partir de 640px */
@@ -18,6 +19,8 @@ interface BannerMessage {
   cta?: string;
   /** Rótulo curto do botão, para o celular */
   ctaShort?: string;
+  /** Verde em vez do dourado: só o convite do app, para não se confundir com a doação */
+  destaque?: boolean;
   /** Tempo na tela, em ms */
   dwell?: number;
 }
@@ -25,6 +28,23 @@ interface BannerMessage {
 const DEFAULT_DWELL = 5000;
 
 const BANNER_MESSAGES: BannerMessage[] = [
+  // Convite do teste no Google Play (22/12/2026): primeira da fila e a que fica
+  // mais tempo. Quem já está no app não precisa dele.
+  ...(TESTE_ANDROID_ABERTO && !ehApp()
+    ? [
+        {
+          text: 'O app do GTORei chegou ao Android! Entre no teste e ganhe 30 dias de PRO.',
+          shortText: 'App Android: 30 dias de PRO',
+          icon: <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />,
+          link: LINK_TESTE_URL,
+          external: true,
+          cta: 'Baixar o app',
+          ctaShort: 'Baixar',
+          destaque: true,
+          dwell: 12000,
+        },
+      ]
+    : []),
   {
     text: 'Sem mensalidade. Qualquer valor mantém o GTORei no ar e tira os anúncios.',
     shortText: 'Ajude a manter o GTORei no ar',
@@ -166,7 +186,9 @@ export function MaintenanceBanner() {
       aria-label="Novidades do GTORei"
       className={cn(
         'relative flex h-9 items-center overflow-hidden border-b transition-colors duration-500',
-        highlighted
+        message.destaque
+          ? 'border-[#0B6029] bg-[#0F7A36] text-white'
+          : highlighted
           ? 'border-[hsl(var(--primary))] bg-primary text-primary-foreground'
           : 'border-[hsl(var(--banner-border))] bg-[hsl(var(--banner-bg))] text-[hsl(var(--banner-fg))]'
       )}
@@ -200,7 +222,12 @@ export function MaintenanceBanner() {
           )}
 
           {message.cta && (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[hsl(var(--primary-foreground))] px-2.5 py-1 text-[11px] font-bold text-[hsl(var(--primary))] shadow-sm sm:text-xs">
+            <span
+              className={cn(
+                'inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-sm sm:text-xs',
+                message.destaque ? 'bg-white text-[#0B6029]' : 'bg-[hsl(var(--primary-foreground))] text-[hsl(var(--primary))]'
+              )}
+            >
               <span className="sm:hidden">{message.ctaShort ?? message.cta}</span>
               <span className="hidden sm:inline">{message.cta}</span>
               <ArrowRight

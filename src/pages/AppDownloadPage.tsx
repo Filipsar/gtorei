@@ -1,32 +1,25 @@
 import { Link } from 'react-router-dom';
-import { CalendarClock, ExternalLink, MessageSquare, Smartphone, UserCheck, Users } from 'lucide-react';
+import { CalendarClock, ExternalLink, MessageSquare, Smartphone, UserCheck } from 'lucide-react';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { SEO } from '@/components/seo/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { CONTATO_EMAIL } from '@/data/legal';
-import { GRUPO_TESTADORES_URL, LINK_LOJA_URL, LINK_TESTE_URL, TESTE_ANDROID_ABERTO } from '@/data/appAndroid';
+import { LINK_LOJA_URL, LINK_TESTE_URL, TESTE_ANDROID_ABERTO } from '@/data/appAndroid';
 import { ehApp } from '@/lib/nativo/plataforma';
 
 const PASSOS = [
   {
-    icone: Users,
-    titulo: 'Entre no grupo de testadores',
-    texto: 'Abra o grupo e toque em "Participar do grupo". Use a mesma conta Google que está no Google Play do seu celular.',
-    botao: 'Entrar no grupo',
-    url: GRUPO_TESTADORES_URL,
-  },
-  {
     icone: UserCheck,
-    titulo: 'Aceite o convite do teste',
-    texto: 'Com a mesma conta, abra o link e toque em "Tornar-se testador". Sem esse passo o Google Play não mostra o app.',
+    titulo: 'Entre no teste',
+    texto: 'Abra o link com a conta Google que está no Google Play do seu celular e toque em "Tornar-se testador". Sem esse passo o Google Play não mostra o app.',
     botao: 'Virar testador',
     url: LINK_TESTE_URL,
   },
   {
     icone: Smartphone,
     titulo: 'Instale pelo Google Play',
-    texto: 'Abra a página do app no celular e instale. Logo depois do passo 2 ela pode demorar alguns minutos para aparecer.',
+    texto: 'Abra a página do app no celular e instale. Logo depois do passo 1 ela pode demorar alguns minutos para aparecer.',
     botao: 'Abrir no Google Play',
     url: LINK_LOJA_URL,
   },
@@ -40,7 +33,7 @@ export default function AppDownloadPage() {
     <MainLayout>
       <SEO
         title="App GTORei para Android (teste) — GTORei"
-        description="Baixe o app do GTORei para Android: entre no teste fechado pelo Google Play em três passos e treine poker GTO no celular."
+        description="Baixe o app do GTORei para Android: entre no teste fechado pelo Google Play em dois passos e treine poker GTO no celular."
         path="/baixar-app"
         noindex
       />
@@ -106,7 +99,7 @@ export default function AppDownloadPage() {
                   <p className="font-semibold">Fique no teste por 14 dias</p>
                   <p className="mt-1 text-muted-foreground">
                     O Google só libera o app para todo mundo depois que pelo menos 12 testadores ficam inscritos por 14
-                    dias seguidos. Quem sai do grupo ou do teste antes disso deixa de contar, então não saia: é o que vai
+                    dias seguidos. Quem sai do teste antes disso deixa de contar, então não saia: é o que vai
                     colocar o GTORei na Play Store.
                   </p>
                 </div>
@@ -116,6 +109,22 @@ export default function AppDownloadPage() {
         )}
 
         <div className="space-y-2 text-sm text-muted-foreground">
+          {!app && TESTE_ANDROID_ABERTO && (
+            <>
+              <p>
+                <strong className="text-foreground">30 dias de PRO:</strong> começam quando você abre o app e entra com a
+                sua conta do GTORei. Vale uma vez por conta.
+              </p>
+              {CONTATO_EMAIL && (
+                <p>
+                  <strong className="text-foreground">O link diz que o app não está disponível?</strong> A conta Google
+                  aberta não está na lista de testadores. Escreva para{' '}
+                  <a href={`mailto:${CONTATO_EMAIL}`} className="text-primary underline underline-offset-2">{CONTATO_EMAIL}</a>{' '}
+                  com o e-mail que você usa no Google Play.
+                </p>
+              )}
+            </>
+          )}
           <p>
             <strong className="text-foreground">iPhone:</strong> por enquanto o app é só para Android. No iPhone, o treino
             continua pelo navegador, com a mesma conta.
